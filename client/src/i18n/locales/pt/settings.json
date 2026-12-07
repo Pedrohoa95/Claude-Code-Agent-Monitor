@@ -1,0 +1,660 @@
+{
+  "title": "Configurações",
+  "subtitle": "Gerencie preços, notificações, dados e hooks",
+  "exportData": "Exportar dados",
+  "editors": {
+    "title": "Editores",
+    "description": "Adicione os editores instalados e escolha um padrão para abrir as pastas das sessões.",
+    "empty": "Nenhum editor adicionado ainda.",
+    "default": "Editor padrão",
+    "choose": "Escolher editor",
+    "add": "Adicionar editor",
+    "remove": "Remover {{editor}}",
+    "configure": "Configurar editores",
+    "open": "Abrir no editor",
+    "openWith": "Abrir no {{editor}}",
+    "remote": "Só dá para abrir sessões deste computador. Acesse o CCAM por localhost.",
+    "missingFolder": "Esta sessão não tem um caminho absoluto de pasta de trabalho suportado.",
+    "hint": "Salvo neste navegador. Instale o editor antes e permita que o navegador abra os links dele. Abre só a pasta, não a conversa do agente. A pasta precisa existir neste computador; o CCAM não detecta pastas ausentes nem editores desinstalados.",
+    "saveFailed": "Não foi possível salvar os editores. Ative o armazenamento do navegador e tente de novo."
+  },
+  "acrossSessions": "Dentro do escopo de dados escolhido",
+  "basedOnUsage": "Com base no uso de tokens por modelo",
+  "tabby": {
+    "title": "Companheiro Tabby",
+    "description": "Um gato flutuante que reage às suas sessões ao vivo.",
+    "enable": "Mostrar o Tabby",
+    "enableDesc": "Mostra o companheiro no canto em todo o dashboard (⌘B para abrir)"
+  },
+  "sound": {
+    "title": "Som",
+    "description": "Sinais curtos e baixos para a atividade das sessões ao vivo. Gerados no navegador: sem downloads, sem rastreamento.",
+    "enable": "Ativar sinais sonoros",
+    "enableDesc": "Toca um som discreto quando sessões começam, terminam ou dão erro",
+    "volume": "Volume",
+    "playWhen": "Tocar um sinal quando...",
+    "newSession": "Uma sessão começa",
+    "sessionComplete": "Uma sessão termina de responder",
+    "sessionError": "Uma sessão dá erro",
+    "subagentSpawned": "Um subagente é iniciado",
+    "notification": "O Claude Code envia uma notificação",
+    "connection": "A conexão ao vivo cai ou volta",
+    "interaction": "Clicar em botões e links",
+    "interactionDesc": "Um clique quase inaudível a cada toque",
+    "preview": "Ouvir exemplo",
+    "throttleInfo": "Os sinais têm limite de frequência, então uma rajada de atividade nunca vira uma rajada de som.",
+    "disabledInfo": "Sinais sonoros desligados: o dashboard fica em silêncio total"
+  },
+  "pricing": {
+    "title": "Preços dos modelos Claude da Anthropic",
+    "navClaude": "Preços do Claude",
+    "navCursor": "Preços do Cursor",
+    "navGpt": "Preços do Codex",
+    "description": "Tarifas da API da Anthropic por milhão de tokens (USD). Use % como curinga nos padrões. Alguns modelos têm tarifa promocional por tempo limitado (em violeta); o uso até a data de corte é cobrado nessa tarifa, e depois dela, na tarifa normal.",
+    "introNote": "Promoção ${{input}}/${{output}} até {{until}}",
+    "introRatesTitle": "Tarifas promocionais",
+    "introRatesHint": "Deixe a data vazia para não ter promoção",
+    "introUntil": "Até (data)",
+    "introUntilInvalid": "A data de corte da promoção precisa estar no formato AAAA-MM-DD",
+    "resetConfirm": "Confirmar redefinição",
+    "resetDefaults": "Restaurar padrões",
+    "resetResult": "Restaurado para {{count}} regras padrão",
+    "addModel": "Adicionar modelo",
+    "pattern": "Padrão",
+    "patternPlaceholder": "claude-opus-4%",
+    "namePlaceholder": "Claude Opus 4",
+    "validationRequired": "Padrão e nome de exibição são obrigatórios",
+    "lastUpdated": "Última atualização: ",
+    "tooltip": {
+      "title": "Como funcionam os preços dos modelos",
+      "howItWorks": "Como funciona",
+      "howItWorksBody": "Quando uma sessão informa uso, o dashboard procura a primeira regra de preço cujo padrão casa com o id do modelo e multiplica (tokens de entrada / 1M) e (tokens de saída / 1M) pelas tarifas abaixo para calcular o custo. As regras são avaliadas de cima para baixo: a primeira que casar vale.",
+      "patternsTitle": "Sintaxe dos padrões",
+      "patternsBody": "Os padrões seguem o estilo SQL. % é um curinga que casa com qualquer sequência de caracteres. Por exemplo: claude-opus-4-7% casa com todo id que começa com claude-opus-4-7 (ex.: claude-opus-4-7, claude-opus-4-7-20260101). claude-%-haiku casa com qualquer variante haiku. Um id exato como claude-sonnet-4-6 só casa com ele mesmo.",
+      "manualUpdates": "Os preços precisam ser atualizados à mão",
+      "manualUpdatesBody": "A Anthropic publica mudanças de preço no site; não há atualização automática. Quando sair um modelo novo ou as tarifas mudarem, edite a regra correspondente (ou adicione uma acima da regra genérica) para as novas sessões serem calculadas certo. Sessões já gravadas mantêm o preço aplicado na hora da coleta.",
+      "apiPricing": "Só referência: tarifas de API",
+      "apiPricingBody": "Estas são tarifas de API pagas por uso. Se você usa o Claude Code numa assinatura (Pro, Max, Team ou Enterprise), seu custo real é uma mensalidade fixa, não por token; então esses valores costumam ser maiores do que você paga de fato. Trate os custos daqui como estimativa de uso, não como fatura."
+    },
+    "cacheWrite5m": "Escrita no cache (5 min)",
+    "cacheWrite1h": "Escrita no cache (1 h)",
+    "fastInput": "Entrada rápida",
+    "fastOutput": "Saída rápida",
+    "cursor": {
+      "title": "Preços dos modelos do Cursor",
+      "description": "Tarifas publicadas pelo Cursor para os modelos próprios e os de terceiros roteados. USD por 1M de tokens; vale o padrão mais específico que casar.",
+      "source": "Ver modelos e preços do Cursor ↗",
+      "planNote": "As estimativas usam a tabela de preço por token do Cursor. Cotas incluídas, limites do plano, roteamento Auto e cobrança por tokens de equipe podem fazer a cobrança real da assinatura ser diferente.",
+      "name": "Nome",
+      "input": "Entrada",
+      "write": "Escrita no cache",
+      "cached": "Leitura do cache",
+      "output": "Saída",
+      "deleteConfirm": "Excluir esta regra de preço do Cursor?",
+      "tooltip": {
+        "title": "Como funcionam os preços do Cursor",
+        "howItWorks": "Como funciona",
+        "howItWorksBody": "O uso das sessões do Cursor é calculado só com esta tabela do Cursor. Tokens de entrada, escrita no cache, leitura do cache e saída são calculados separadamente, em USD por 1M de tokens.",
+        "patternsTitle": "Sintaxe dos padrões",
+        "patternsBody": "Os padrões usam o curinga % do estilo SQL. Padrões mais específicos vencem, então um modelo Fast ou com versão pode substituir com segurança uma regra mais ampla da família.",
+        "manualUpdates": "Os preços precisam ser atualizados à mão",
+        "manualUpdatesBody": "O Cursor publica mudanças de preço no site; não há atualização automática. Adicione ou edite uma regra quando o Cursor mudar o nome ou a tarifa de um modelo.",
+        "apiPricing": "A cobrança do plano pode ser diferente",
+        "apiPricingBody": "A tabela estima o valor dos tokens. Cotas mensais incluídas, uso adicional, roteamento Auto e regras de cobrança de Teams ou Enterprise não são reconstruídos pelo dashboard."
+      }
+    },
+    "gpt": {
+      "title": "Preços dos modelos GPT da OpenAI",
+      "description": "Tarifas publicadas da API da OpenAI para o uso do Codex. Pedidos normais usam a tarifa Curta até 272K tokens de entrada e a Longa acima disso; o modo Fast tem tarifas Curta e Longa próprias. USD por 1M de tokens.",
+      "tooltip": {
+        "title": "Como funcionam os preços do GPT",
+        "howItWorks": "Como funciona",
+        "howItWorksBody": "Todo valor é em USD por 1M de tokens. Pedidos normais do Codex usam a tarifa Curta até 272K tokens de entrada e a Longa acima disso. O modo Fast tem tarifas Curta e Longa próprias. Entrada nova, entrada em cache, escrita no cache e saída têm preços separados.",
+        "patternsTitle": "Sintaxe dos padrões",
+        "patternsBody": "Os padrões usam o curinga % do estilo SQL. O dashboard avalia primeiro os padrões mais específicos e usa a primeira regra que casar com o id do modelo informado.",
+        "manualUpdates": "Os preços precisam ser atualizados à mão",
+        "manualUpdatesBody": "A OpenAI publica mudanças de preço da API no site; não há atualização automática. Atualize ou adicione uma regra quando modelos ou tarifas mudarem, para o novo uso ser calculado certo.",
+        "apiPricing": "Tarifas não publicadas ficam sem preço",
+        "apiPricingBody": "Um travessão significa que a OpenAI não publica aquela tarifa de contexto ou de modo Fast. O uso correspondente fica marcado como sem preço em vez de estimado. São tarifas de API pagas por uso, para referência, não a cobrança de um plano de assinatura."
+      },
+      "name": "Nome",
+      "short": "Normal · Curta ≤272K",
+      "long": "Normal · Longa >272K",
+      "fast": "Fast · Curta ≤272K",
+      "fastLong": "Fast · Longa >272K",
+      "input": "Entrada",
+      "cached": "Em cache",
+      "write": "Escrita no cache",
+      "output": "Saída",
+      "deleteConfirm": "Excluir esta regra de preço do GPT?"
+    }
+  },
+  "claudeHome": {
+    "title": "Pasta do Claude Code",
+    "description": "A pasta raiz das transcrições, importações e configurações do Claude Code. Mudar aqui afeta as próximas leituras de arquivo na hora.",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "current": "Atual:",
+    "placeholder": "/caminho/para/claude-home",
+    "saveFailed": "Falha ao atualizar o CLAUDE_HOME"
+  },
+  "codexHome": {
+    "title": "Pasta do Codex",
+    "description": "A pasta raiz das sessões (rollouts) e hooks do Codex. Salvar um novo local reativa o monitoramento ao vivo e lê as sessões na hora.",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "current": "Atual:",
+    "placeholder": "/caminho/para/codex-home",
+    "saveFailed": "Falha ao atualizar a pasta do Codex"
+  },
+  "homes": {
+    "title": "Locais dos dados das sessões",
+    "description": "Configure as pastas locais do Claude Code e do Codex que o dashboard lê. Cada local salvo vale sem reiniciar o app."
+  },
+  "display": {
+    "title": "Dados do dashboard",
+    "description": "Escolha de qual produto as sessões, tokens, custos e atividade aparecem no app. A mudança vale na hora e é independente do filtro de origem por máquina.",
+    "claude": "Claude Code",
+    "cursor": "Cursor",
+    "codex": "Codex",
+    "both": "Ambos",
+    "claudeDescription": "Mostrar dados do Claude Code e do Cursor.",
+    "codexDescription": "Mostrar só dados do Codex.",
+    "bothDescription": "Juntar dados do Claude Code, Cursor e Codex.",
+    "beta": "Beta"
+  },
+  "hooks": {
+    "title": "Configuração dos hooks",
+    "description": "Os hooks do Claude Code e do Codex mandam eventos para o dashboard em tempo real.",
+    "allInstalled": "Todos os hooks instalados",
+    "someInstalled": "Hooks configurados",
+    "incomplete": "Hooks incompletos",
+    "reinstall": "Reinstalar hooks",
+    "configure": "Configurar hooks",
+    "success": "Hooks instalados com sucesso",
+    "failed": "Falha na instalação dos hooks",
+    "display": {
+      "title": "Dados do dashboard",
+      "description": "Filtra na hora todas as telas do dashboard por produto. O filtro de origem por máquina continua independente.",
+      "both": "Ambos"
+    },
+    "modal": {
+      "title": "Instalar os hooks do dashboard",
+      "description": "Escolha um ou os dois produtos. As entradas de hook do dashboard que já existem são atualizadas; seus outros comandos de hook não são tocados.",
+      "claude": "Hooks de ciclo de vida do ~/.claude/settings.json.",
+      "codex": "Hooks de ciclo de vida do ~/.codex/hooks.json, com o rollout JSONL como alternativa em tempo real.",
+      "installed": "Já instalado",
+      "overrideWarning": "Foi encontrada configuração de hooks para um ou mais produtos escolhidos. Continuar substitui só as entradas deste dashboard e mantém os outros hooks.",
+      "preserveNote": "Escolha pelo menos um produto.",
+      "install": "Instalar os hooks escolhidos",
+      "failed": "Não foi possível instalar os hooks escolhidos."
+    }
+  },
+  "notifications": {
+    "title": "Notificações",
+    "description": "Notificações do navegador para eventos importantes. Precisa de permissão.",
+    "enable": "Ativar notificações do navegador",
+    "granted": "Permissão concedida",
+    "blocked": "Permissão bloqueada",
+    "required": "Permissão necessária",
+    "notifyWhen": "Avisar quando...",
+    "newSession": "Uma nova sessão começa",
+    "sessionComplete": "Uma sessão termina",
+    "sessionError": "Uma sessão dá erro",
+    "subagentSpawned": "Um subagente é iniciado",
+    "testTitle": "Agent Monitor",
+    "testBody": "As notificações estão funcionando!",
+    "sendTest": "Enviar notificação de teste",
+    "disabledInfo": "Notificações desativadas: ative para receber avisos dos eventos das sessões"
+  },
+  "import": {
+    "title": "Importar histórico",
+    "providerLabel": "Produto a importar",
+    "providerHint": "Escolha o histórico de agente local que você quer trazer para este dashboard.",
+    "providerClaude": "Claude Code",
+    "providerCodex": "Codex",
+    "backupProviderNote": "Exportações do dashboard podem conter dados do Claude Code e do Codex. A restauração junta todos os produtos incluídos na exportação.",
+    "description": "Traga sessões existentes do Claude Code para o dashboard. Contagem de tokens, custo por modelo, compactações, subagentes, uso de ferramentas e duração dos turnos são reconstruídos a partir das transcrições JSONL originais, do mesmo jeito que as sessões ao vivo.",
+    "scopeNote": "Esta importação processa só transcrições do Claude Code. Nunca altera seu histórico do Codex nem a configuração de nenhuma CLI.",
+    "accuracyNote": "Pode rodar de novo com segurança. As sessões são deduplicadas pelo ID, e as bases de compactação garantem que os tokens nunca sejam contados em dobro.",
+    "supportedFiles": "Entradas aceitas: .jsonl, .meta.json, .zip, .tar, .tar.gz, .tgz, .gz",
+    "instructions": "Como reunir seu histórico",
+    "stepLocate": "1. Localize o histórico do Claude Code",
+    "stepLocateBody": "Cada sessão do Claude Code fica gravada como transcrição JSONL na pasta projects. Cada subpasta tem o nome da pasta de trabalho onde a sessão começou (com as barras trocadas por hífens).",
+    "stepArchive": "2. Empacote para transferir (opcional)",
+    "stepArchiveBody": "Para trazer o histórico de outra máquina, compacte a pasta inteira antes e depois copie (AirDrop, scp, USB, nuvem):",
+    "stepChoose": "3. Escolha um modo de importação abaixo",
+    "stepChooseBody": "Leia de novo o local padrão, aponte para uma pasta onde extraiu o histórico, ou envie arquivos/pacotes direto.",
+    "stepVerify": "4. Confira tokens e custo",
+    "stepVerifyBody": "Depois de importar, abra Análises → Custo para conferir o detalhamento. Importar a mesma sessão de novo é sempre seguro.",
+    "defaultLocation": "Local padrão nesta máquina",
+    "locationFound": "Pasta encontrada",
+    "locationMissing": "Pasta não encontrada",
+    "projectsLabel": "projetos",
+    "jsonlLabel": "arquivos JSONL",
+    "modeRescan": "Ler de novo a pasta padrão",
+    "modeRescanDesc": "Lê de novo ~/.claude/projects e importa o que for novo.",
+    "modeFolder": "Ler uma pasta",
+    "modeFolderDesc": "Procura transcrições JSONL em qualquer pasta desta máquina (incluindo subpastas).",
+    "modeUpload": "Enviar arquivos",
+    "modeUploadDesc": "Solte arquivos JSONL ou um pacote (.zip / .tar.gz) direto no navegador.",
+    "modeBackup": "Restaurar backup",
+    "modeBackupDesc": "Importa uma exportação do dashboard (.json) feita em Exportar dados, juntando o histórico de outra máquina.",
+    "backupHint": "Solte aqui um .json exportado ou clique para escolher",
+    "backupSub": "O arquivo gerado pelo botão Exportar dados (no topo de Configurações)",
+    "runRestore": "Restaurar",
+    "backupResult": {
+      "title": "Restauração concluída",
+      "sessionsImported": "Sessões adicionadas: {{count}}",
+      "sessionsSkipped": "Já existentes: {{count}}",
+      "events": "Eventos: {{count}}",
+      "pricing": "Regras de preço: {{count}}",
+      "detail": "{{agents}} agentes · {{workflows}} fluxos · {{runs}} execuções · {{rules}} regras de alerta"
+    },
+    "folderPlaceholder": "/caminho/absoluto/para/claude-history",
+    "folderHelper": "Caminho absoluto. O til (~) é expandido. As subpastas são lidas recursivamente.",
+    "runRescan": "Ler de novo agora",
+    "runScan": "Ler pasta",
+    "runUpload": "Enviar e importar",
+    "dropzoneHint": "Arraste arquivos aqui ou clique para escolher",
+    "dropzoneSub": "Aceita .jsonl, .meta.json, .zip, .tar, .tar.gz, .tgz, .gz",
+    "filesSelected": "{{count}} arquivo(s) escolhido(s)",
+    "clearSelection": "Limpar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "progress": {
+      "scan": "Lendo a pasta...",
+      "extract": "Extraindo pacotes ({{processed}}/{{total}})...",
+      "parse": "Lendo transcrições ({{processed}}/{{total}})...",
+      "complete": "Importação concluída",
+      "error": "Falha na importação"
+    },
+    "result": {
+      "imported": "Importadas: {{count}}",
+      "backfilled": "Existentes completadas: {{count}}",
+      "skipped": "Já atualizadas: {{count}}",
+      "errors": "Erros: {{count}}",
+      "filesScanned": "Arquivos lidos: {{count}}",
+      "title": "Resultado da última importação"
+    },
+    "errors": {
+      "noFiles": "Nenhum arquivo escolhido",
+      "noJsonl": "Nenhum arquivo .jsonl encontrado no conteúdo enviado",
+      "pathRequired": "O caminho é obrigatório",
+      "pathInvalid": "O caminho precisa ser absoluto",
+      "pathNotFound": "O caminho não existe",
+      "pathNotDir": "O caminho não é uma pasta",
+      "generic": "Falha na importação: {{message}}"
+    },
+    "codex": {
+      "description": "Traga sessões existentes do Codex para o dashboard. Mensagens do usuário, respostas do assistente, contagens de tokens, chamadas de ferramenta e o estado aguardando/ativo são reconstruídos a partir dos arquivos rollout JSONL originais, com o mesmo processo do monitoramento ao vivo.",
+      "scopeNote": "Esta importação processa só transcrições do {{provider}}. Nunca altera seu histórico do Claude Code nem a configuração da CLI do Codex.",
+      "accuracyNote": "Pode rodar de novo com segurança. As posições de leitura dos rollouts importados são guardadas, então tokens e chamadas de ferramenta já contados nunca entram duas vezes.",
+      "stepLocate": "1. Localize o histórico de rollouts do Codex",
+      "stepLocateBody": "O Codex grava cada sessão como um arquivo rollout JSONL, só acrescentado, na pasta sessions. As subpastas por data são lidas automaticamente.",
+      "stepArchive": "2. Empacote para transferir (opcional)",
+      "stepArchiveBody": "Para trazer o histórico de outra máquina, compacte a pasta sessions antes e depois copie (AirDrop, scp, USB, nuvem). Inclua também o session_index.jsonl se quiser os títulos de /rename daquela máquina.",
+      "stepChoose": "3. Escolha um modo de importação abaixo",
+      "stepChooseBody": "Leia de novo as sessões do Codex desta máquina, aponte para uma pasta copiada ou extraída, ou envie arquivos de rollout e pacotes direto.",
+      "stepVerify": "4. Confira tokens e custo",
+      "stepVerifyBody": "Depois de importar, abra Análises → Custo para conferir o detalhamento. O mesmo rollout pode ser importado de novo com segurança.",
+      "defaultLocation": "Local padrão das sessões do Codex nesta máquina",
+      "locationFound": "Pasta de sessões encontrada",
+      "locationMissing": "Pasta de sessões não encontrada",
+      "projectsLabel": "pastas de sessão",
+      "jsonlLabel": "arquivos de rollout",
+      "modeRescan": "Ler de novo as sessões do Codex",
+      "modeRescanDesc": "Lê de novo ~/.codex/sessions e importa o histórico de rollouts que ainda não está no dashboard.",
+      "modeFolder": "Ler uma pasta do Codex",
+      "modeFolderDesc": "Procura arquivos rollout JSONL numa pasta do Codex copiada ou extraída, incluindo as subpastas por data.",
+      "modeUpload": "Enviar histórico do Codex",
+      "modeUploadDesc": "Solte arquivos rollout JSONL ou um pacote (.zip / .tar.gz) direto no navegador.",
+      "folderPlaceholder": "/caminho/absoluto/para/codex-history",
+      "folderHelper": "Caminho absoluto. O til (~) é expandido. A pasta e todas as subpastas por data são lidas recursivamente em busca de rollouts do Codex.",
+      "runRescan": "Ler o Codex de novo agora",
+      "runScan": "Ler pasta do Codex",
+      "runUpload": "Enviar e importar Codex",
+      "dropzoneHint": "Arraste arquivos de rollout do Codex aqui ou clique para escolher",
+      "dropzoneSub": "Aceita arquivos rollout .jsonl, session_index.jsonl e pacotes .zip, .tar, .tar.gz, .tgz e .gz"
+    }
+  },
+  "data": {
+    "title": "Gerenciamento de dados",
+    "description": "Informações do banco, importação/exportação e limpeza.",
+    "dbOverview": "Visão geral do banco",
+    "dbSize": "Tamanho do banco",
+    "loadingDb": "Carregando informações do banco...",
+    "sessionCleanup": "Limpeza de sessões",
+    "cleanupDesc": "Marca sessões paradas como abandonadas e apaga dados antigos",
+    "abandonAfter": "Marcar como abandonadas as sessões ativas paradas há mais de",
+    "purgeAfter": "Apagar sessões concluídas/com erro com mais de",
+    "confirmCleanup": "Confirmar limpeza",
+    "runCleanup": "Executar limpeza",
+    "nothingToClean": "Nada para limpar",
+    "abandonedResult": " sessões marcadas como abandonadas",
+    "purgedResult": " sessões apagadas ({{events}} eventos, {{agents}} agentes)",
+    "purgedSnapshots": "{{size}} de cópias de transcrição removidos"
+  },
+  "snapshots": {
+    "title": "Cópias de transcrição",
+    "description": "Cópias duráveis que mantêm as conversas legíveis depois que o Claude Code, o Codex e o Cursor apagam as próprias transcrições.",
+    "loading": "Carregando o armazenamento das cópias...",
+    "total": "Total",
+    "files_one": "{{formatted}} arquivo",
+    "files_other": "{{formatted}} arquivos",
+    "compressedShare": "{{compressed}} de {{total}} arquivos de transcrição compactados",
+    "incrementalPlain": "Mantidos sem compactar para leitura incremental",
+    "compactStores_one": "{{formatted}} arquivo compacto de conversa · {{size}}",
+    "compactStores_other": "{{formatted}} arquivos compactos de conversa · {{size}}",
+    "legacyStores_one": "{{formatted}} arquivo antigo de conversa aguardando compactação",
+    "legacyStores_other": "{{formatted}} arquivos antigos de conversa aguardando compactação",
+    "policy": "Compactação: {{compression}} · Limite de idade: {{age}} · Limite de tamanho: {{size}} (definidos pelas variáveis de ambiente DASHBOARD_SNAPSHOT_*)",
+    "on": "ligada",
+    "off": "desligada",
+    "unlimited": "nenhum",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dias",
+    "compressNow": "Compactar agora",
+    "compressHint": "Sem perdas: só as cópias cujo original sumiu, verificadas antes de a cópia sem compactar ser removida.",
+    "compressNone": "Nada para compactar. O original de cada cópia ainda está em disco ou foi usado recentemente.",
+    "compressResult_one": "{{count}} cópia compactada ({{before}} → {{after}})",
+    "compressResult_other": "{{count}} cópias compactadas ({{before}} → {{after}})",
+    "compressFailed_one": "{{count}} cópia não pôde ser compactada e ficou como estava.",
+    "compressFailed_other": "{{count}} cópias não puderam ser compactadas e ficaram como estavam.",
+    "compressSkipped": "{{providers}} ignorado(s): a pasta de origem está ausente ou ilegível, então nada lá foi tratado como apagado.",
+    "pruneTitle": "Remover cópias antigas",
+    "pruneDesc": "Remove as cópias de sessões inteiras já terminadas, das mais antigas para as mais novas. Veja a prévia antes: uma cópia removida pode ser a única que restava de uma conversa.",
+    "olderThan": "Mais antigas que",
+    "keepUnder": "Manter o total abaixo de",
+    "includeOrphans": "Remover também cópias de sessões que não estão mais no banco",
+    "preview": "Prévia",
+    "previewFirst": "Veja a prévia destas configurações antes",
+    "prune": "Remover",
+    "confirmPrune": "Confirmar remoção",
+    "previewNone": "Nada corresponde. Nenhuma cópia seria removida.",
+    "previewResult_one": "{{count}} sessão ({{files}} arquivos, {{size}}) seria removida; {{remaining}} ficariam.",
+    "previewResult_other": "{{count}} sessões ({{files}} arquivos, {{size}}) seriam removidas; {{remaining}} ficariam.",
+    "overCap": "Ainda {{size}} acima do limite de tamanho. Sessões ativas e as ativas nas últimas 24 h nunca são removidas.",
+    "pruneWarning": "Isto apaga estas cópias de vez. Sessões cujos originais já foram apagados vão perder a conversa.",
+    "pruneResult_one": "Removidas as cópias de {{count}} sessão ({{size}})",
+    "pruneResult_other": "Removidas as cópias de {{count}} sessões ({{size}})"
+  },
+  "danger": {
+    "title": "Zona de perigo",
+    "description": "Ações irreversíveis que apagam dados de vez",
+    "warning": "Isto vai apagar todas as sessões, agentes, eventos e dados de tokens. Tem certeza?",
+    "yesClearAll": "Sim, apagar tudo",
+    "clearAllData": "Apagar todos os dados",
+    "clearedResult": "{{count}} linhas apagadas"
+  },
+  "about": {
+    "title": "Sobre",
+    "description": "Informações do servidor em execução.",
+    "release": "Versão",
+    "uiBuild": "Build da interface v{{version}} (recompile o cliente para igualar)",
+    "uptime": "Tempo ligado",
+    "nodejs": "Node.js",
+    "platform": "Plataforma",
+    "wsClients": "Clientes WS",
+    "loadingInfo": "Carregando informações do servidor..."
+  },
+  "tables": {
+    "sessions": "sessões",
+    "agents": "agentes",
+    "events": "eventos",
+    "sessionsWithCost": "sessões com custo",
+    "pricingRules": "regras de preço",
+    "cursorPricingRules": "regras de preço do Cursor"
+  },
+  "messages": {
+    "failedLoad": "Falha ao carregar",
+    "failedSave": "Falha ao salvar",
+    "failedDelete": "Falha ao excluir",
+    "unknownError": "Desconhecido",
+    "actionFailed": "Erro: {{message}}"
+  },
+  "webhooks": {
+    "title": "Notificações por webhook",
+    "description": "Encaminhe os alertas disparados para Slack, Discord, Microsoft Teams ou qualquer endereço HTTP. O envio é automático, repetido em caso de falha e nunca trava o monitoramento.",
+    "count_one": "{{count}} destino",
+    "count_other": "{{count}} destinos",
+    "add": "Adicionar webhook",
+    "loading": "Carregando webhooks…",
+    "empty": "Nenhum webhook configurado. Adicione um para encaminhar alertas para Slack, Discord, Teams ou um endereço próprio.",
+    "scopedTo_one": "{{count}} regra",
+    "scopedTo_other": "{{count}} regras",
+    "enabled": "Ativado",
+    "test": "Testar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "confirmDelete": "Confirmar",
+    "testOk": "Entregue (HTTP {{status}})",
+    "testFail": "Falhou: {{error}}",
+    "addTitle": "Novo webhook",
+    "editTitle": "Editar webhook",
+    "fieldName": "Nome",
+    "fieldNamePlaceholder": "ex.: Slack da equipe #alertas",
+    "fieldType": "Tipo",
+    "type": {
+      "slack": "Slack",
+      "discord": "Discord",
+      "teams": "Microsoft Teams",
+      "generic": "Genérico (JSON próprio)"
+    },
+    "fieldUrl": "URL do webhook",
+    "urlKeepHint": "deixe em branco para manter a atual",
+    "urlKeepPlaceholder": "•••••••• (sem mudança)",
+    "urlPlaceholder": {
+      "slack": "https://hooks.slack.com/services/…",
+      "discord": "https://discord.com/api/webhooks/…",
+      "teams": "https://outlook.office.com/webhook/…",
+      "generic": "https://example.com/webhook"
+    },
+    "fieldSecret": "Segredo de assinatura (opcional)",
+    "secretPlaceholder": "Segredo HMAC-SHA256",
+    "secretKeepPlaceholder": "•••••••• (deixe em branco para manter)",
+    "secretHint": "Quando definido, os pedidos são assinados com o cabeçalho X-Webhook-Signature.",
+    "fieldHeaders": "Cabeçalhos próprios (opcional)",
+    "replaceHeaders": "Substituir cabeçalhos",
+    "headerKey": "Cabeçalho",
+    "headerValue": "Valor",
+    "addHeader": "Adicionar cabeçalho",
+    "scopeAll": "Receber alertas de todas as regras",
+    "enabledOnSave": "Ativado",
+    "save": "Salvar",
+    "create": "Criar",
+    "cancel": "Cancelar",
+    "urlOptional": "substituição opcional",
+    "urlAuto": "A URL é definida automaticamente pelas credenciais abaixo.",
+    "deleteTitle": "Excluir o webhook?",
+    "deleteMessage": "Excluir \"{{name}}\"? Os alertas disparados deixam de ser entregues a este destino. Não dá para desfazer.",
+    "guideToggle": "Como configurar o {{provider}}",
+    "guideDocs": "Documentação oficial do {{provider}}",
+    "guideStaleNote": "As telas de configuração dos serviços mudam com frequência, então estes passos podem estar desatualizados: confira sempre na documentação oficial."
+  },
+  "alertsHub": {
+    "title": "Alertas",
+    "description": "Defina regras de alerta, encaminhe para canais de webhook e veja o que disparou, tudo num só lugar.",
+    "tabRules": "Regras",
+    "tabChannels": "Canais",
+    "tabActivity": "Atividade",
+    "rulesHint": "Condições que disparam um alerta. Avaliadas no servidor sobre o fluxo de eventos ao vivo.",
+    "rulesEmptyHint": "Adicione uma regra para receber alertas de erros, inatividade, agentes travados ou limites de tokens."
+  },
+  "jumpTo": "Ir para",
+  "webhookGuides": {
+    "slack": {
+      "steps": [
+        "Crie ou abra um app do Slack em api.slack.com/apps.",
+        "Ative 'Incoming Webhooks' e clique em 'Add New Webhook to Workspace'.",
+        "Escolha o canal onde postar e autorize.",
+        "Copie a URL gerada (https://hooks.slack.com/services/…) e cole acima."
+      ]
+    },
+    "discord": {
+      "steps": [
+        "Abra o servidor → Configurações do servidor → Integrações → Webhooks.",
+        "Clique em 'Novo webhook', escolha um canal e, se quiser, renomeie.",
+        "Clique em 'Copiar URL do webhook' e cole acima."
+      ]
+    },
+    "teams": {
+      "steps": [
+        "No canal do Teams desejado, clique em ⋯ → 'Workflows'.",
+        "Escolha o modelo 'Post to a channel when a webhook request is received'.",
+        "Conclua o fluxo e copie a URL HTTP POST gerada.",
+        "Cole acima. (Os conectores clássicos do Office 365 foram desativados em 2025; use Workflows.)"
+      ]
+    },
+    "google_chat": {
+      "steps": [
+        "Abra o espaço do Google Chat → título do espaço → 'Apps e integrações'.",
+        "Clique em 'Webhooks' → 'Adicionar webhook' e dê um nome.",
+        "Copie a URL do webhook e cole acima."
+      ]
+    },
+    "mattermost": {
+      "steps": [
+        "Menu principal → Integrações → Incoming Webhooks (um administrador precisa ativar os webhooks antes).",
+        "Clique em 'Add Incoming Webhook' e escolha um canal.",
+        "Salve, copie a URL do webhook e cole acima."
+      ]
+    },
+    "rocketchat": {
+      "steps": [
+        "Administração → Integrações → Nova → Incoming.",
+        "Ative, escolha um canal e salve.",
+        "Copie a 'Webhook URL' e cole acima."
+      ]
+    },
+    "telegram": {
+      "steps": [
+        "Mande mensagem ao @BotFather, rode /newbot e copie o token do bot.",
+        "Adicione o bot ao seu grupo/canal (ou só converse com ele).",
+        "Ache o ID do chat: mande uma mensagem, abra https://api.telegram.org/bot<token>/getUpdates e leia result[].message.chat.id.",
+        "Informe o token do bot e o ID do chat acima; não precisa de URL."
+      ]
+    },
+    "pagerduty": {
+      "steps": [
+        "Abra o serviço desejado → Integrations → 'Add integration'.",
+        "Escolha 'Events API v2'.",
+        "Copie a Integration Key (a chave de roteamento).",
+        "Informe-a como chave de roteamento acima; a URL da Events API já vem preenchida."
+      ]
+    },
+    "opsgenie": {
+      "steps": [
+        "Settings → Integrations → adicione uma integração 'API'.",
+        "Copie a chave de API gerada.",
+        "Anote a região da conta (US ou EU).",
+        "Informe a chave de API e a região acima; a URL de alertas vem da região."
+      ]
+    },
+    "splunk_oncall": {
+      "steps": [
+        "Integrations → REST Endpoint, e ative.",
+        "Copie a URL REST; ela já contém sua chave de API.",
+        "Troque o '$routing_key' do final por uma das suas chaves de roteamento.",
+        "Cole a URL completa acima."
+      ]
+    },
+    "zapier": {
+      "steps": [
+        "Crie um Zap com o gatilho 'Webhooks by Zapier' → 'Catch Hook'.",
+        "Copie a URL de webhook que ele fornece.",
+        "Cole acima. O alerta chega como JSON: { event, alert }."
+      ]
+    },
+    "make": {
+      "steps": [
+        "Adicione um módulo 'Webhooks' → 'Custom webhook' como primeiro passo do cenário.",
+        "Clique em 'Add', crie o hook e copie a URL.",
+        "Cole acima e rode uma vez para o Make aprender o formato dos dados."
+      ]
+    },
+    "n8n": {
+      "steps": [
+        "Adicione um nó 'Webhook' ao fluxo; defina o método como POST.",
+        "Copie a Production URL.",
+        "Ative o fluxo e cole a URL acima (http é permitido em instalação própria)."
+      ]
+    },
+    "pipedream": {
+      "steps": [
+        "Crie um fluxo com o gatilho 'HTTP / Webhook'.",
+        "Copie a URL única do endereço.",
+        "Cole acima; veja as entregas no inspetor de eventos do Pipedream."
+      ]
+    },
+    "generic": {
+      "steps": [
+        "Aponte para qualquer endereço que aceite um POST em JSON (https, ou http para testes locais).",
+        "Formato do corpo: { event: 'alert.triggered', source, sent_at, alert: { … } }.",
+        "Opcional: defina um segredo de assinatura (HMAC-SHA256 do corpo → cabeçalho X-Webhook-Signature) e cabeçalhos próprios.",
+        "Dica: use um inspetor gratuito como o webhook.site para ver os dados exatos."
+      ]
+    }
+  },
+  "remoteSources": {
+    "title": "Fontes de dados remotas",
+    "description": "Colete o uso do Claude Code e do Codex de outras máquinas por SSH, por exemplo um servidor de desenvolvimento ou uma VM na nuvem que você usa por SSH enquanto roda este dashboard localmente. A autenticação usa sua própria configuração de SSH (~/.ssh/config, chaves, agente); nenhuma senha é guardada aqui.",
+    "scopeTitle": "Escopo dos dados",
+    "scopeDesc": "Escolha de quais máquinas o dashboard inteiro mostra dados. As mudanças valem na hora em todas as páginas: sessões, análises e custo.",
+    "scopeAll": "Todas as fontes",
+    "scopeAllDesc": "Esta máquina mais todas as fontes remotas configuradas, juntas.",
+    "scopeLocal": "Só esta máquina",
+    "scopeLocalDesc": "Só as sessões coletadas localmente; esconde todos os dados remotos.",
+    "scopeSelected": "Fontes escolhidas",
+    "scopeSelectedDesc": "Escolha exatamente quais máquinas incluir, abaixo.",
+    "scopeSelectedCount": "{{n}} de {{total}} escolhidas",
+    "scopePickMachines": "Máquinas a incluir",
+    "thisMachine": "Esta máquina",
+    "listTitle": "Fontes configuradas",
+    "add": "Adicionar fonte",
+    "addTitle": "Adicionar uma fonte remota",
+    "editTitle": "Editar fonte",
+    "fieldLabel": "Rótulo",
+    "fieldHost": "Host SSH",
+    "fieldPort": "Porta (opcional)",
+    "fieldIdentity": "Arquivo de identidade (opcional)",
+    "fieldRemoteHome": "Pasta do Claude remota (opcional)",
+    "fieldRemoteHomeHint": "Linux/macOS: padrão ~/.claude (ou um caminho absoluto como /home/voce/.claude). SSH no Windows + Claude no WSL: deixe em branco (detecção automática) ou use wsl:~/.claude. Windows nativo: C:/Users/voce/.claude.",
+    "fieldRemoteCodexHome": "Pasta do Codex remota (opcional)",
+    "fieldRemoteCodexHomeHint": "O padrão é ~/.codex, importando as sessões e os títulos renomeados. Para SSH no Windows com o Codex no WSL, deixe em branco (detecção automática) ou use wsl:~/.codex.",
+    "fieldEnabled": "Sincronizar automaticamente em segundo plano",
+    "empty": "Nenhuma fonte remota ainda.",
+    "emptyHint": "Adicione uma máquina que você acessa por SSH para trazer o uso do Claude Code e do Codex dela.",
+    "paused": "Sincronização automática desligada",
+    "sessionCount": "{{n}} sessões",
+    "sessionCountLinked": "{{n}} vinculadas",
+    "sessionCountHint": "Sessões vinculadas a esta fonte (nem toda sessão visível quando o escopo é Todas)",
+    "lastSync": "Última sincronização: {{when}}",
+    "neverSynced": "Nunca sincronizada",
+    "imported": "{{n}} importadas",
+    "syncNew": "{{n}} novas",
+    "syncOnRemote": "{{n}} na máquina remota",
+    "providerClaude": "Claude Code",
+    "providerCodex": "Codex",
+    "providerSessions": "{{n}} sessões",
+    "providerStatus": {
+      "idle": "Não verificado",
+      "syncing": "Verificando",
+      "ok": "Pronto",
+      "unavailable": "Não encontrado",
+      "error": "Indisponível"
+    },
+    "test": "Testar",
+    "syncNow": "Sincronizar",
+    "syncAll": "Sincronizar todas",
+    "enable": "Ativar",
+    "disable": "Desativar",
+    "confirmDelete": "Remover esta fonte?",
+    "purgeData": "Apagar também as sessões importadas desta fonte (não dá para desfazer)",
+    "deleteAndPurge": "Remover + apagar dados",
+    "removeKeep": "Remover (manter dados)",
+    "remoteSourceBadgeTitle": "Coletado de uma máquina remota",
+    "retryLastError": "Tentando de novo. Último erro:"
+  },
+  "cursorPathsNote": "O Cursor entra junto no escopo do Claude Code. O histórico local é encontrado e copiado de ~/.cursor automaticamente; pastas remotas do Cursor não são sincronizadas pelas importações SSH só do Claude."
+}

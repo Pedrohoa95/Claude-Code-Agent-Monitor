@@ -1,0 +1,80 @@
+{
+  "title": "Alertas",
+  "subtitle": "Alertas por regras para sessões, agentes, eventos e uso de tokens",
+  "refresh": "Atualizar",
+  "ackAll": "Marcar todos como vistos ({{count}})",
+  "ruleTypes": {
+    "event_pattern": "Padrão de evento",
+    "inactivity": "Inatividade",
+    "status_duration": "Agente travado",
+    "token_threshold": "Limite de tokens"
+  },
+  "ruleTypeHints": {
+    "event_pattern": "Dispara quando um evento recebido corresponde ao padrão. Use uma contagem acima de 1 para exigir N eventos dentro de uma janela de tempo (por exemplo, mais de 5 erros em 2 minutos).",
+    "inactivity": "Dispara quando uma sessão ativa fica sem receber eventos pelo número de minutos configurado.",
+    "status_duration": "Dispara quando um agente fica no estado escolhido, sem atividade, pelo número de minutos configurado.",
+    "token_threshold": "Dispara quando o total de tokens de uma sessão (entrada + saída + cache) passa do limite."
+  },
+  "ruleDesc": {
+    "eventPattern": "Corresponde a {{pattern}}",
+    "eventPatternCount": "≥{{count}} × {{pattern}} em {{window}} min",
+    "inactivity": "Sessão sem atividade por {{minutes}} min",
+    "statusDuration": "Agente travado em {{status}} por {{minutes}} min",
+    "tokenThreshold": "Tokens da sessão acima de {{tokens}}"
+  },
+  "rules": {
+    "title": "Regras de alerta",
+    "add": "Adicionar regra",
+    "cancel": "Cancelar",
+    "create": "Criar regra",
+    "saving": "Salvando…",
+    "empty": "Nenhuma regra de alerta ainda. Adicione uma para vigiar agentes travados, rajadas de erro, sessões paradas ou picos de tokens.",
+    "enabled": "Ativa",
+    "disabled": "Desativada",
+    "enable": "Ativar regra",
+    "disable": "Desativar regra",
+    "delete": "Excluir regra",
+    "confirmDelete": "Excluir a regra \"{{name}}\" e o histórico de alertas dela?",
+    "cooldown": "intervalo de {{seconds}} s",
+    "form": {
+      "name": "Nome da regra",
+      "namePlaceholder": "ex.: Rajada de erros",
+      "type": "Tipo de regra",
+      "eventType": "Tipo de evento (exato)",
+      "toolName": "Nome da ferramenta (exato)",
+      "summaryContains": "Resumo contém",
+      "count": "Contagem para disparar",
+      "windowMinutes": "Janela (minutos)",
+      "agentStatus": "Estado do agente",
+      "minutes": "Minutos",
+      "totalTokens": "Total de tokens",
+      "cooldown": "Intervalo (segundos)"
+    },
+    "deleteTitle": "Excluir a regra de alerta?",
+    "help": {
+      "name": "Um nome para a regra. Aparece no feed de alertas e vai nos dados do webhook (rule_name). Ex.: 'Erros repetidos no Bash'.",
+      "type": "O que a regra vigia. event_pattern compara com o fluxo de eventos ao vivo; inactivity = uma sessão ativa fica em silêncio; status_duration = um agente fica preso num estado; token_threshold = o uso de tokens de uma sessão passa de um limite.",
+      "eventType": "O evento de hook do Claude Code a comparar. Deixe em branco para qualquer tipo. Comparação exata (diferencia maiúsculas).",
+      "toolName": "A ferramenta que o agente chamou (em eventos PreToolUse / PostToolUse). Deixe em branco para qualquer ferramenta. Comparação exata.",
+      "summaryContains": "Busca por trecho, sem diferenciar maiúsculas, no texto de resumo do evento. Útil para pegar erros ou frases específicas. Deixe em branco para ignorar.",
+      "count": "Quantos eventos correspondentes precisam ocorrer antes do alerta disparar. 1 = dispara no primeiro. Use mais que 1 para detectar rajadas (ex.: erros repetidos).",
+      "window": "A janela móvel usada na contagem. Ex.: contagem 5 + janela 2 significa '5 eventos em quaisquer 2 minutos'.",
+      "status": "Qual estado do agente vigiar. 'working' pega agentes presos no meio da tarefa; 'waiting' pega agentes bloqueados esperando resposta ou permissão.",
+      "minutesInactivity": "Dispara quando uma sessão ativa fica esse número de minutos sem eventos (sessão parada ou esquecida).",
+      "minutesStatus": "Dispara quando um agente fica no estado escolhido, sem atividade, por esse número de minutos (agente travado).",
+      "totalTokens": "Dispara quando os tokens acumulados da sessão (entrada + saída + leitura e escrita de cache) passam deste número. Ex.: 1000000 = 1M de tokens.",
+      "cooldown": "Mínimo de segundos entre alertas repetidos da mesma regra + sessão + agente. Evita duplicatas barulhentas. Padrão 300 (5 min); 0 = sem intervalo."
+    }
+  },
+  "feed": {
+    "title": "Feed de alertas",
+    "unackedCount": "{{count}} não vistos",
+    "unackedOnly": "Só não vistos",
+    "ack": "Marcar como visto",
+    "viewSession": "Ver sessão",
+    "loadMore": "Carregar mais ({{shown}} de {{total}})",
+    "emptyTitle": "Nenhum alerta",
+    "emptyDescription": "Os alertas disparados pelas suas regras aparecem aqui em tempo real.",
+    "emptyUnacked": "Tudo foi visto. Novos alertas aparecem aqui quando dispararem."
+  }
+}

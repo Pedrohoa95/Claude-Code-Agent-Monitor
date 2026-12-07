@@ -1654,6 +1654,10 @@ function applyCodexHookLifecycle(result, hookType, hookData = null) {
   };
 }
 
+// SQLite stamps updated_at with its own clock, which can read up to 1 ms ahead of
+// Date.now(); a stamp "in the future" means "just now", never negative idle time.
+const elapsedSince = (ms) => Math.max(0, Date.now() - ms);
+
 /**
  * Self-heal active Codex cards after a dashboard restart or an interrupted
  * write. Normal task completion is immediate above; this only covers a batch
@@ -1692,7 +1696,7 @@ function reconcileCodexSessionLiveness({
     // Those sessions stay put until a real hook resolves them.
     if (session.hook_only && !session.transcript_path && session.awaiting_reason === "stop") {
       const idleSince = Date.parse(session.updated_at) || 0;
-      if (Date.now() - idleSince >= hookOnlyIdleMs) {
+      if (elapsedSince(idleSince) >= hookOnlyIdleMs) {
         didChange = completeCodexSession(session.id);
         if (didChange) {
           changed.push({
@@ -1719,7 +1723,7 @@ function reconcileCodexSessionLiveness({
           // The session remains eligible through its persisted timestamp.
         }
       }
-      if (Date.now() - lastActivityMs >= workingIdleMs) {
+      if (elapsedSince(lastActivityMs) >= workingIdleMs) {
         didChange = setCodexWaiting(session.id, "interrupted");
       }
     } else if (session.awaiting_reason === "interrupted" && session.transcript_path) {

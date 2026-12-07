@@ -54,6 +54,7 @@ const ccConfigRouter = require("./routes/cc-config");
 const codexConfigRouter = require("./routes/codex-config");
 const runRouter = require("./routes/run");
 const alertsRouter = require("./routes/alerts");
+const studioRouter = require("./routes/studio");
 const webhooksRouter = require("./routes/webhooks");
 const remoteSourcesRouter = require("./routes/remote-sources");
 const metricsRouter = require("./routes/metrics");
@@ -122,6 +123,7 @@ function createApp() {
   app.use("/api/codex-config", codexConfigRouter);
   app.use("/api/run", runRouter);
   app.use("/api/alerts", alertsRouter);
+  app.use("/api/studio", studioRouter);
   app.use("/api/webhooks", webhooksRouter);
   app.use("/api/remote-sources", remoteSourcesRouter);
   app.use("/api/metrics", metricsRouter);
@@ -459,7 +461,8 @@ function repairInflatedTokenTotals() {
 function ensureCursorUsageHooks() {
   try {
     const { isInsideContainer } = require("../scripts/install-hooks");
-    if (isInsideContainer() || process.env.NODE_TEST_CONTEXT) {
+    // Personalização (cópia de teste): opt-in via CCAM_AUTO_HOOKS=1, como os hooks do Claude Code.
+    if (process.env.CCAM_AUTO_HOOKS !== "1" || isInsideContainer() || process.env.NODE_TEST_CONTEXT) {
       return;
     }
     const { installCursorHooks } = require("../scripts/install-cursor-hooks");
@@ -1630,7 +1633,10 @@ if (require.main === module) {
   // Skipped inside containers (issue #193): a container-internal handler path
   // would poison a bind-mounted host ~/.claude and break every host hook, so
   // hooks must be installed on the host (`npm run install-hooks`).
+  // Personalização (cópia de teste): opt-in. Só grava hooks com CCAM_AUTO_HOOKS=1,
+  // para não alterar ~/.claude/settings.json ao iniciar o servidor.
   try {
+    if (process.env.CCAM_AUTO_HOOKS !== "1") throw new Error("auto hooks disabled");
     const { installHooks, isInsideContainer } = require("../scripts/install-hooks");
     if (installHooks(true, { automatic: true })) {
       console.log("Claude Code hooks auto-configured.");

@@ -239,6 +239,8 @@ import { Analytics } from "./pages/Analytics";
 import { Workflows } from "./pages/Workflows";
 import { Settings } from "./pages/Settings";
 import { CcConfig } from "./pages/CcConfig";
+import { StudioAgents } from "./pages/StudioAgents";
+import { StudioAgentPage } from "./pages/StudioAgentPage";
 import { Run } from "./pages/Run";
 import { NotFound } from "./pages/NotFound";
 import { useWebSocket } from "./hooks/useWebSocket";
@@ -293,6 +295,8 @@ export default function App() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="workflows" element={<Workflows />} />
           <Route path="cc-config" element={<CcConfig />} />
+          <Route path="studio" element={<StudioAgents />} />
+          <Route path="studio/agents/:id" element={<StudioAgentPage />} />
           <Route path="run" element={<Run />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />

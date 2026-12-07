@@ -947,7 +947,272 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
  * JSON-encoding, and error-throwing behavior documented on that helper — the
  * per-method docs below focus on the specific route, params, and response shape.
  */
+/** Execução de teste registrada na nota do projeto (TESTS.md). */
+export interface StudioTestRun {
+  data: string;
+  comando: string;
+  resultado: string;
+  commit: string;
+}
+
+export interface StudioQa {
+  projetos: {
+    id: string;
+    nome: string;
+    notaExiste: boolean;
+    execucoes: StudioTestRun[];
+    ultimaExecucao: StudioTestRun | null;
+    comandoTeste: string;
+  }[];
+  executa: false;
+}
+
+/** Projeto de jogo registrado, com fatos somente leitura do git. */
+export interface StudioProject {
+  id: string;
+  nome: string;
+  motor: string;
+  pasta: string;
+  pastaExiste: boolean;
+  repositorio: boolean;
+  branch: string | null;
+  ultimoCommit: { hash: string; data: string; assunto: string } | null;
+  arquivosAlterados: number | null;
+  notaObsidianExiste: boolean;
+  comandoTeste: string;
+  comandoBuild: string;
+  comandoDev: string | null;
+  urlPreview: string | null;
+  notaObsidian: string | null;
+  notaTestes: string | null;
+}
+
+/** Campos editáveis de um projeto no registro (id só na criação). */
+export interface StudioProjectInput {
+  id?: string;
+  nome: string;
+  motor: string;
+  pasta: string;
+  notaObsidian?: string;
+  notaTestes?: string;
+  comandoTeste?: string;
+  comandoBuild?: string;
+  comandoDev?: string;
+  urlPreview?: string;
+}
+
+/** Servidor de desenvolvimento iniciado pelo dashboard. */
+export interface StudioDevStatus {
+  rodando: boolean;
+  pid: number | null;
+  inicio: string | null;
+  codigoSaida: number | null;
+  url: string | null;
+  log: string;
+}
+
+/** Última execução de testes iniciada pelo dashboard. */
+export interface StudioTestRunLive {
+  rodando: boolean;
+  codigo: number | null;
+  saida: string;
+  inicio: string | null;
+  duracaoMs: number | null;
+  /** Resultado da gravação na nota de testes do Obsidian, ao terminar. */
+  nota?: { gravada: boolean; caminho?: string; linha?: string; motivo?: string };
+}
+
+export interface StudioProjects {
+  projetos: StudioProject[];
+}
+
+/** Game Protocol: modo (foco) com agentes prioritários e nível (intensidade). */
+export interface StudioProtocol {
+  modos: {
+    id: string;
+    slug: string;
+    foco: string;
+    agentes: { id: string; nome: string; instalado: boolean }[];
+  }[];
+  niveis: { id: string; slug: string; descricao: string }[];
+  executa: false;
+}
+
+/** Agente do catálogo oficial V2.1, com estado real. */
+export interface StudioCatalogAgent {
+  id: string;
+  nome: string;
+  departamento: string;
+  modeloRecomendado: string;
+  responsabilidade: string;
+  modosPrioritarios: string[];
+  coordenador: boolean;
+  estado: "previsto" | "disponível";
+  instalado: boolean;
+  modeloInstalado: string | null;
+  modeloDiferente: boolean;
+  visto: { count: number; last: string | null } | null;
+}
+
+export interface StudioCatalog {
+  departamentos: { id: string; nome: string }[];
+  agentes: StudioCatalogAgent[];
+  foraDoCatalogo: string[];
+  contagem: { previstos: number; instalados: number };
+}
+
+/** Nota do projeto no Obsidian (resumo do frontmatter). */
+export interface StudioNote {
+  file: string;
+  title: string;
+  id: string | null;
+  status: string | null;
+  updated: string | null;
+}
+
+/** Subagente do estúdio de jogos (de ~/.claude/agents). */
+export interface StudioAgent {
+  name: string;
+  description: string;
+  model: string | null;
+  tools: string[];
+  skills: string[];
+}
+
+/** Nó de um diagrama .canvas do Obsidian (JSON Canvas). */
+export interface StudioCanvasNode {
+  id: string;
+  type: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  text: string | null;
+  file: string | null;
+  url: string | null;
+  label: string | null;
+  color: string | null;
+  caminho?: string;
+  existe?: boolean;
+}
+
+export interface StudioCanvas {
+  arquivo: string;
+  nome: string;
+  erro?: string;
+  nodes: StudioCanvasNode[];
+  edges: {
+    id: string;
+    fromNode: string;
+    toNode: string;
+    fromSide: string | null;
+    toSide: string | null;
+    label: string | null;
+    color: string | null;
+  }[];
+}
+
+/** Fluxo do estúdio (planejado) com o estado real de uma sessão. */
+export interface StudioWorkflow {
+  etapas: string[][];
+  ligacoesPlanejadas: { de: string; para: string }[];
+  sessoes: { id: string; inicio: string; fim: string; papeis: number }[];
+  sessao: string | null;
+  encerrada: boolean;
+  papeis: Record<
+    string,
+    {
+      execucoes: number;
+      abertas: number;
+      ferramentas: number;
+      inicio: string;
+      fim: string;
+      estado: "rodando" | "concluido";
+    }
+  >;
+  ordem: string[];
+  transicoes: { de: string; para: string; n: number }[];
+  foraDoFluxo: string[];
+}
+
+/** Página de um agente: catálogo, arquivo instalado, execuções e histórico reais. */
+export interface StudioAgentDetail {
+  id: string;
+  catalogo: {
+    nome: string;
+    departamento: string;
+    departamentoNome: string | null;
+    modeloRecomendado: string;
+    responsabilidade: string;
+    modosPrioritarios: string[];
+    coordenador: boolean;
+  } | null;
+  instalado: (StudioAgent & { prompt: string }) | null;
+  execucoes: {
+    id: string;
+    sessao: string;
+    inicio: string;
+    fim: string;
+    eventos: number;
+    ferramentas: Record<string, number>;
+    terminou: boolean;
+  }[];
+  concorrenciaMax: number;
+  historico: { ts: string; evento: string; sessao: string; ferramenta: string | null }[];
+}
+
 export const api = {
+  // ───────────────────────── Estúdio de jogos (personalização local) ─────────────────────────
+  studio: {
+    /** GET /api/studio/agents: agentes definidos em ~/.claude/agents (somente leitura). */
+    agents: () => request<{ agents: StudioAgent[] }>("/studio/agents"),
+    /** GET /api/studio/workflow: fluxo planejado + estado real da sessão (somente leitura). */
+    /** GET /api/studio/canvases: diagramas .canvas do Obsidian (somente leitura). */
+    canvases: () => request<{ pasta: string; canvases: StudioCanvas[] }>("/studio/canvases"),
+    workflow: (session?: string) =>
+      request<StudioWorkflow>(
+        `/studio/workflow${session ? `?session=${encodeURIComponent(session)}` : ""}`
+      ),
+    /** GET /api/studio/agents/:id: página do agente (somente leitura). */
+    agent: (id: string) => request<StudioAgentDetail>(`/studio/agents/${encodeURIComponent(id)}`),
+    /** GET /api/studio/qa: execuções de teste registradas por projeto (não executa nada). */
+    qa: () => request<StudioQa>("/studio/qa"),
+    /** GET /api/studio/projects: projetos de jogos registrados (somente leitura). */
+    projects: () => request<StudioProjects>("/studio/projects"),
+    /** Servidor de dev do projeto (comandoDev do registro). Só roda no clique. */
+    /** POST/PUT /api/studio/projects: cria ou edita um projeto no GAME_PROJECTS.json. */
+    createProject: (p: StudioProjectInput) =>
+      request<StudioProjectInput>("/studio/projects", { method: "POST", body: JSON.stringify(p) }),
+    updateProject: (id: string, p: StudioProjectInput) =>
+      request<StudioProjectInput>(`/studio/projects/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        body: JSON.stringify(p),
+      }),
+    devStatus: (id: string) =>
+      request<StudioDevStatus>(`/studio/projects/${encodeURIComponent(id)}/dev`),
+    devStart: (id: string) =>
+      request<StudioDevStatus>(`/studio/projects/${encodeURIComponent(id)}/dev/start`, {
+        method: "POST",
+      }),
+    devStop: (id: string) =>
+      request<{ parado: true }>(`/studio/projects/${encodeURIComponent(id)}/dev/stop`, {
+        method: "POST",
+      }),
+    /** Testes do projeto (comandoTeste do registro). Só roda no clique. */
+    testStatus: (id: string) =>
+      request<StudioTestRunLive>(`/studio/projects/${encodeURIComponent(id)}/test`),
+    testStart: (id: string) =>
+      request<StudioTestRunLive>(`/studio/projects/${encodeURIComponent(id)}/test`, {
+        method: "POST",
+      }),
+    /** GET /api/studio/protocol: modos e níveis do Game Protocol (não executa nada). */
+    protocol: () => request<StudioProtocol>("/studio/protocol"),
+    /** GET /api/studio/catalog: 22 agentes oficiais do V2.1 + estado real (instalado, visto nos eventos). */
+    catalog: () => request<StudioCatalog>("/studio/catalog"),
+    /** GET /api/studio/obsidian/notes: notas do projeto Noname (somente leitura). */
+    obsidianNotes: () => request<{ notes: StudioNote[] }>("/studio/obsidian/notes"),
+  },
+
   // ───────────────────────── Updates / self-update API ─────────────────────────
   /** Self-update status: whether this install is a git clone and, if so,
    *  whether the tracked upstream/origin remote is ahead. Backs the "update

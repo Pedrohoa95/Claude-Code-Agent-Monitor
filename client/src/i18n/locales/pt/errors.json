@@ -1,0 +1,31 @@
+{
+  "notFound": {
+    "code": "404",
+    "title": "Página não encontrada",
+    "description": "A rota pedida não existe. Use a navegação para voltar a uma página válida.",
+    "goDashboard": "Ir para o painel",
+    "goBack": "Voltar"
+  },
+  "notifications": {
+    "newSession": "Nova sessão",
+    "sessionDefault": "Sessão ",
+    "sessionError": "Erro na sessão",
+    "subagentSpawned": "Subagente iniciado",
+    "finishedResponding": "O agente terminou de responder",
+    "readyForInput": "Aguardando sua resposta",
+    "sessionCompleted": "Sessão concluída",
+    "sessionClosed": "Sessão encerrada",
+    "defaultTitle": "Agent Dashboard",
+    "defaultBody": "Notificação"
+  },
+  "toolLegend": {
+    "read": "Read",
+    "write": "Write",
+    "edit": "Edit",
+    "bash": "Bash",
+    "grep": "Grep",
+    "glob": "Glob",
+    "agent": "Agent",
+    "other": "Outras"
+  }
+}

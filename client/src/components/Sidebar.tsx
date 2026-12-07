@@ -256,6 +256,7 @@ import {
   BarChart3,
   Workflow,
   Boxes,
+  Gamepad2,
   Play,
   Settings,
   Wifi,
@@ -300,6 +301,7 @@ const NAV_KEYS = [
   { to: "/analytics", icon: BarChart3, key: "nav:analytics" },
   { to: "/workflows", icon: Workflow, key: "nav:workflows" },
   { to: "/cc-config", icon: Boxes, key: "nav:ccConfig" },
+  { to: "/studio", icon: Gamepad2, key: "nav:studio" },
   { to: "/run", icon: Play, key: "nav:run" },
   { to: "/settings", icon: Settings, key: "nav:settings" },
 ] as const;
@@ -314,7 +316,7 @@ const STATS_STORAGE_KEY = "sidebar-connection-stats";
 /** How many recent events the connection status modal keeps and persists. */
 const RECENT_EVENTS_CAP = 8;
 /** UI languages offered by the language switcher. Must match `supportedLngs` in the i18n setup. */
-const SUPPORTED_LANGUAGES = ["en", "zh", "vi", "ko", "es"] as const;
+const SUPPORTED_LANGUAGES = ["en", "zh", "vi", "ko", "es", "pt"] as const;
 /** One supported UI language code. */
 type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
@@ -416,7 +418,14 @@ function loadStats(): PersistedStats {
  */
 function normalizeLanguage(language: string): SupportedLanguage {
   const base = language.toLowerCase().split("-")[0];
-  if (base === "zh" || base === "vi" || base === "en" || base === "ko" || base === "es") {
+  if (
+    base === "zh" ||
+    base === "vi" ||
+    base === "en" ||
+    base === "ko" ||
+    base === "es" ||
+    base === "pt"
+  ) {
     return base;
   }
   return "en";

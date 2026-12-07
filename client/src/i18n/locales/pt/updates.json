@@ -1,0 +1,15 @@
+{
+  "title": "Atualização do dashboard disponível",
+  "lead": "Há uma nova versão do dashboard. Para atualizar, rode este comando no terminal:",
+  "commitsBehind": "{{count}} commit(s) atrás de {{ref}}",
+  "copy": "Copiar comando",
+  "commandLabel": "Comando de terminal para atualizar o dashboard",
+  "copied": "Copiado",
+  "dismiss": "Dispensar",
+  "fetchError": "Não foi possível acessar o repositório remoto do git. Tente de novo quando estiver online.",
+  "notGit": "Esta instalação não é um clone git; atualize manualmente.",
+  "restartNote": "Quando o comando terminar, feche e reinicie o dashboard do mesmo jeito que o iniciou: se usou npm start, rode npm start de novo.",
+  "checkNow": "Verificar agora",
+  "checking": "Verificando...",
+  "checkError": "Não foi possível verificar atualizações"
+}

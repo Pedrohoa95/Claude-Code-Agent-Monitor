@@ -194,6 +194,8 @@ export function DocumentTitle() {
     title = t("workflows");
   } else if (path.startsWith("/cc-config")) {
     title = t("ccConfig");
+  } else if (path.startsWith("/studio")) {
+    title = t("studio");
   } else if (path.startsWith("/run")) {
     title = t("run");
   } else if (path.startsWith("/settings")) {

@@ -1,0 +1,468 @@
+{
+  "title": "Fluxos",
+  "subtitle": "Inteligência de orquestração de agentes",
+  "failedLoad": "Falha ao carregar os dados de fluxos",
+  "filteredBy": "Filtrado por:",
+  "clearFilter": "Limpar filtro",
+  "refreshData": "Atualizar dados",
+  "exportJson": "Exportar como JSON",
+  "allSessions": "Todas as sessões",
+  "activeOnly": "Só ativas",
+  "completed": "Concluídas",
+  "runs": {
+    "title": "Fluxos dinâmicos",
+    "subtitle": "Frotas iniciadas pela ferramenta Workflow, reconstruídas a partir dos diários de execução em disco",
+    "sessionTitle": "Fluxos dinâmicos",
+    "loading": "Carregando fluxos dinâmicos…",
+    "empty": "Nenhum fluxo dinâmico ainda. As execuções da ferramenta Workflow aparecem aqui quando o diário é gravado (ao terminar).",
+    "noAgents": "Nenhum agente interno registrado nesta execução.",
+    "openSession": "Abrir a sessão de origem",
+    "filterPhase": "Filtrar por fase",
+    "clearFilter": "Limpar",
+    "resultsLabel": "Resultados",
+    "promptLabel": "Pedido",
+    "resultLabel": "Resultado",
+    "loadingFull": "Carregando o texto completo…",
+    "tokens": "tokens",
+    "agents_one": "{{count}} agente",
+    "agents_other": "{{count}} agentes",
+    "tools_one": "{{count}} chamada de ferramenta",
+    "tools_other": "{{count}} chamadas de ferramenta",
+    "status": {
+      "running": "Rodando",
+      "working": "Rodando",
+      "queued": "Na fila",
+      "completed": "Concluído",
+      "done": "Feito",
+      "success": "Feito",
+      "error": "Erro",
+      "failed": "Falhou"
+    },
+    "col": {
+      "agent": "Agente",
+      "phase": "Fase",
+      "state": "Estado",
+      "tokens": "Tokens",
+      "tools": "Ferramentas",
+      "duration": "Duração"
+    }
+  },
+  "chartInfo": {
+    "labels": {
+      "what": "O que mostra",
+      "howToRead": "Como ler",
+      "why": "Por que importa"
+    },
+    "orchestration": {
+      "what": "Um grafo em camadas de como as sessões se ramificam: das sessões de origem para o agente principal, dele para cada tipo de subagente, passando pelas compactações de contexto, até os resultados finais (concluída / erro / abandonada).",
+      "howToRead": "Cada coluna é uma camada. A largura das caixas é fixa; o pequeno selo é a contagem. As ligações vão da esquerda para a direita; mais grossas = transições mais frequentes. Passe o mouse num nó para ver números; clique para filtrar o resto da página por ele.",
+      "why": "Responde 'para onde vai o trabalho nos meus fluxos?': quais subagentes dominam, onde a compactação entra e quais caminhos terminam em erro ou em conclusão limpa."
+    },
+    "toolFlow": {
+      "what": "Um gráfico estilo Sankey das transições entre chamadas de ferramenta seguidas, em todas as sessões do escopo. Cada faixa é um par (origem → destino) contado em todas as sessões.",
+      "howToRead": "As ferramentas aparecem como barras coloridas à esquerda e à direita. As faixas as ligam: espessura = quantas vezes a origem rodou logo antes do destino. Passe o mouse numa faixa para ver a participação na origem e no destino; num nó, para o uso total e a participação em todas as chamadas.",
+      "why": "Mostra as sequências habituais de ferramentas (ex.: Read → Edit → Bash). Ajuda a achar loops, passos desperdiçados e pouca variedade de ferramentas."
+    },
+    "pipeline": {
+      "what": "Um grafo dirigido de coocorrência de tipos de agente: quais tipos costumam rodar depois de quais, e com que frequência.",
+      "howToRead": "Círculos são tipos de agente; o tamanho indica o total de execuções. Setas vão de A → B quando B rodou logo depois de A na mesma sessão, com a contagem no rótulo. Passe o mouse numa seta para ver a participação na origem e no destino; num círculo, para execuções, sessões e taxa de sucesso. Arraste os nós para reorganizar.",
+      "why": "Revela cadeias de delegação reais que talvez você não tenha planejado (ex.: um agente de revisão que quase sempre vem depois de um de build), para formalizar ou simplificar."
+    },
+    "effectiveness": {
+      "what": "Um cartão por tipo de subagente, com anel de taxa de sucesso, total de sessões, duração média e um minigráfico de atividade dos últimos 7 dias.",
+      "howToRead": "O preenchimento do anel é a taxa de sucesso; o percentual no centro é o mesmo. As duas caixas mostram contagens e a duração média. O minigráfico é de sessões por dia na última semana: passe o mouse numa barra para ver o número do dia.",
+      "why": "Verificação rápida de saúde por agente: quais são confiáveis, quais são lentos e quais estão subindo ou caindo de uso."
+    },
+    "patterns": {
+      "what": "Uma lista ordenada das sequências de orquestração que se repetem nas sessões, mais um destaque para as sessões solo, sem subagentes.",
+      "howToRead": "Cada linha é uma sequência de passos (principal → sub → sub …). À direita, quantas sessões a seguiram e que percentual do total isso representa. Clique num padrão para destacá-lo.",
+      "why": "Mostra as 'formas' típicas de trabalho no projeto. Padrões frequentes são bons candidatos a virar fluxos nomeados ou skills."
+    },
+    "modelDelegation": {
+      "what": "Um fluxo em duas colunas mostrando quais modelos principais delegam para quais modelos de subagente, com contagem de agentes e total de tokens por nó.",
+      "howToRead": "Coluna da esquerda = modelos principais das sessões; da direita = modelos usados nos subagentes. As linhas mostram os pares principal → subagente observados. Passe o mouse num nó para ver a participação, sessões, total de tokens e uma descrição da família (Opus / Sonnet / Haiku).",
+      "why": "Ajuda a confirmar a divisão de custo e latência (ex.: principal no Sonnet, subagentes no Haiku) e a pegar subidas não intencionais para o Opus."
+    },
+    "errorPropagation": {
+      "what": "Onde os erros se concentram na hierarquia de agentes: por profundidade (sessão/principal, subagente direto ou aninhado), por tipo de agente e por categoria de erro de API/sessão.",
+      "howToRead": "O destaque no topo dá a taxa de erro por sessão. As barras de profundidade mostram quantos erros houve em cada nível. A lista de tipos mais propensos ordena os subagentes por número de erros. O bloco de baixo resume os erros de API e de sessão.",
+      "why": "Mostra se as falhas estão na espinha da orquestração (agente principal), em subagentes específicos ou em cadeias profundas, e assim onde investir em novas tentativas, validação ou reescrita."
+    },
+    "concurrency": {
+      "what": "O momento em que cada tipo de agente fica ativo ao longo da sessão, somado entre as sessões, e em quantas sessões ele aparece.",
+      "howToRead": "Cada linha é um tipo de agente. O comprimento da barra é proporcional ao número de sessões. Os percentuais à direita mostram a posição média de início e fim dentro da sessão (0% = início, 100% = fim). Passe o mouse para ver a descrição do padrão (no início, no meio, no fim etc.).",
+      "why": "Mostra o ritmo das sessões (ex.: lint no começo, revisão perto do fim) e destaca agentes que ocupam a sessão inteira."
+    },
+    "complexity": {
+      "what": "Um gráfico de dispersão com todas as sessões: x = duração, y = total de agentes, tamanho da bolha = total de tokens, cor = estado final.",
+      "howToRead": "Bolhas no canto superior direito são sessões longas e com muitos agentes. Bolhas grandes gastaram mais tokens. Vermelho/amarelo = erro/abandonada. Passe o mouse para ver os números da sessão; clique para abri-la abaixo.",
+      "why": "Uma visão única da distribuição de custo e complexidade. Os pontos fora da curva são as sessões que vale investigar por comportamento descontrolado ou picos de custo."
+    },
+    "compaction": {
+      "what": "Com que frequência os agentes compactaram o contexto: total de eventos, tokens recuperados e a distribuição por sessão.",
+      "howToRead": "As duas caixas mostram o total de compactações e os tokens recuperados no acumulado. O gráfico de barras lista as sessões com pelo menos uma compactação, da maior para a menor contagem.",
+      "why": "Compactações indicam pressão de contexto. Muitas sessões com várias compactações costumam indicar fluxos que deveriam ser divididos, resumidos ou levados para um modelo com contexto maior."
+    },
+    "drillIn": {
+      "what": "Detalhe por sessão: árvore completa de agentes, linha do tempo das ferramentas e a sequência bruta de eventos da sessão escolhida.",
+      "howToRead": "Escolha uma sessão na lista acima ou clique numa bolha do gráfico de dispersão. As abas alternam entre a visão hierárquica (Árvore de agentes), temporal (Linha do tempo das ferramentas) e cronológica (Sequência de eventos) da mesma sessão.",
+      "why": "Quando um gráfico agregado aponta uma sessão suspeita, é aqui que você lê exatamente o que aconteceu, em ordem."
+    }
+  },
+  "stats": {
+    "avgAgentDepth": "Profundidade média de agentes",
+    "avgSubagentsPerSession": "Média de subagentes / sessão",
+    "agentSuccessRate": "Taxa de sucesso dos agentes",
+    "mostCommonFlow": "Fluxo mais comum",
+    "avgCompactions": "Média de compactações",
+    "avgDuration": "Duração média",
+    "tooltip": {
+      "howCalc": "Como é calculado",
+      "whatItMeans": "O que este número significa",
+      "moreInfo": "Explicar esta métrica",
+      "valueMeansFmt": "{{value}} de {{phrase}} significa {{interpretation}}",
+      "phrase": {
+        "depth": "profundidade média de agentes",
+        "subagents": "subagentes por sessão",
+        "success": "taxa de sucesso dos agentes",
+        "topFlow": "fluxo mais comum",
+        "compactions": "compactações por sessão",
+        "duration": "duração média"
+      },
+      "calc": {
+        "depth": "Para cada sessão registramos o nível mais profundo de aninhamento de agentes (principal = 0, subagente direto = 1, sub-subagente = 2, …) e tiramos a média desses máximos entre as sessões do filtro atual.",
+        "subagents": "Total de chamadas de subagente (cada par Task / SubagentStop) dividido pelo número de sessões no escopo. Conta toda execução de subagente, inclusive as paralelas e as repetidas.",
+        "success": "Entre todas as execuções de agente principal e subagentes no escopo: concluídas ÷ (concluídas + com erro + abandonadas) × 100. Uma execução conta como concluída quando há um Stop / SubagentStop sem evento de erro antes.",
+        "topFlow": "Cada par de chamadas de ferramenta seguidas numa sessão conta como uma transição. O par mais frequente entre todas as sessões aparece aqui como 'origem → destino'.",
+        "compactions": "Total de eventos de compactação de contexto registrados pelos hooks PreCompact / SessionStart(compact), dividido pelo número de sessões no escopo.",
+        "duration": "Tempo médio entre o primeiro e o último evento de cada sessão, na média das sessões do escopo."
+      },
+      "depth": {
+        "zero": "nenhum agente aninhado foi visto. Todas as sessões rodaram só com o agente principal, sem delegar a subagentes.",
+        "rare": "aninhamento é raro. A maioria das sessões fica na profundidade 0 (só o principal); só uma pequena parte chega a subagentes.",
+        "single": "as sessões costumam delegar a uma única camada de subagentes (principal → subagente), sem aninhar mais.",
+        "multi": "orquestração em várias camadas é comum: os próprios subagentes muitas vezes iniciam outros (principal → sub → sub).",
+        "deep": "orquestração profunda e recursiva é a regra. As sessões encadeiam três ou mais camadas de agentes."
+      },
+      "subagents": {
+        "zero": "nenhum subagente rodou. As sessões terminaram só com o agente principal.",
+        "lowFreq": "na prática: cerca de um subagente a cada ~{{count}} sessões. A maioria das sessões não inicia nenhum.",
+        "moderate": "as sessões costumam delegar a 1–3 subagentes: uso moderado de ajudantes especializados.",
+        "heavy": "delegação intensa: as sessões costumam se espalhar por vários subagentes.",
+        "veryHeavy": "orquestração muito intensa: média de 6 ou mais execuções de subagente por sessão."
+      },
+      "success": {
+        "perfect": "quase perfeita. Praticamente toda execução termina bem, sem erro nem abandono.",
+        "healthy": "saudável. A grande maioria das execuções termina com sucesso; só falhas esporádicas.",
+        "acceptable": "aceitável, mas acompanhe a tendência de erros: cerca de 1 em cada 5–20 execuções falha ou é abandonada.",
+        "concerning": "preocupante: uma parte relevante das execuções está falhando. Veja os erros para achar os principais culpados.",
+        "critical": "crítica: a maioria das execuções está falhando ou sendo abandonada. Veja a propagação de erros e as mudanças recentes."
+      },
+      "topFlow": {
+        "none": "ainda não há chamadas de ferramenta seguidas suficientes para mostrar um par dominante.",
+        "selfLoop": "{{tool}} costuma vir depois de si mesmo, comum em leituras/edições repetidas ou comandos de shell encadeados.",
+        "pair": "{{source}} costuma rodar logo antes de {{target}}. Leia como um hábito: os agentes tendem a {{sourceLower}} e depois {{targetLower}} como próximo passo."
+      },
+      "compactions": {
+        "zero": "nenhuma compactação de contexto foi vista. As sessões ficaram bem dentro da janela de contexto do modelo.",
+        "lowFreq": "na prática: ~1 compactação a cada {{count}} sessões. Sessões longas são exceção.",
+        "moderate": "as sessões costumam compactar uma ou duas vezes: há pressão de contexto, mas controlável.",
+        "high": "taxa alta de compactação. As sessões costumam durar o bastante para exigir várias compressões de contexto; considere dividir o trabalho."
+      },
+      "duration": {
+        "zero": "nenhuma sessão concluída ainda: a duração é 0.",
+        "veryShort": "sessões muito curtas (menos de um minuto): provavelmente chamadas rápidas ou pedidos únicos.",
+        "short": "sessões curtas, de poucos minutos. Comum em trabalho focado numa única funcionalidade.",
+        "medium": "sessões médias (5–30 min). Ritmo normal de desenvolvimento.",
+        "long": "sessões longas (30–60 min). Provavelmente fluxos de vários passos ou ciclos de revisão mais longos.",
+        "veryLong": "sessões muito longas (1–3 h). Fique de olho na compactação e na pressão de contexto.",
+        "marathon": "sessões maratona (3 h ou mais). Veja se o trabalho pode ser dividido em várias sessões menores."
+      }
+    }
+  },
+  "orchestration": {
+    "title": "Grafo de orquestração de agentes",
+    "subtitle": "Padrões de criação de agentes somados em todas as sessões - clique num nó para filtrar",
+    "sessions": "Sessões",
+    "mainAgent": "Agente principal",
+    "compactions": "Compactações",
+    "noData": "Sem dados de orquestração",
+    "noDataDesc": "Os dados de criação de agentes aparecem aqui quando houver sessões com subagentes registradas.",
+    "legend": "Legenda",
+    "edgeWeight": "Espessura da ligação = frequência",
+    "count": "Contagem",
+    "otherTypes": "{{count}} outros tipos",
+    "ariaLabel": "Grafo acíclico dirigido da orquestração de agentes",
+    "layers": {
+      "origin": "Origem",
+      "mainAgent": "Agente principal",
+      "subagentTypes": "Tipos de subagente",
+      "compactions": "Compactações",
+      "outcomes": "Resultados"
+    },
+    "tooltip": {
+      "tipClickToFilter": "Dica: clique para filtrar o resto da página por este nó.",
+      "layer": {
+        "session": "Camada 0 - Origem",
+        "main": "Camada 1 - Agente principal",
+        "subagent": "Camada 2 - Tipo de subagente",
+        "subagentOverflow": "Camada 2 - Tipos de subagente",
+        "nested": "Camada 3 - Compactações",
+        "outcome": "Camada 4 - Resultado"
+      },
+      "desc": {
+        "session": "Cada unidade aqui é uma sessão de agente que passa no filtro de estado atual. As ligações de saída vão para os agentes principais que essas sessões iniciaram.",
+        "main": "A execução de nível mais alto de cada sessão. Toda sessão tem exatamente um agente principal; daqui o grafo se ramifica nos tipos de subagente para os quais ele delegou.",
+        "subagent": "Um subagente especializado para o qual o agente principal delegou (ex.: pela ferramenta Task).",
+        "subagentClean": " Todas as execuções deste subagente terminaram bem.",
+        "subagentAllError": " Todas as execuções deste subagente deram erro: investigue a definição do agente.",
+        "subagentSomeErrors": " {{count}} execução(ões) deram erro: veja Propagação de erros abaixo.",
+        "subagentOverflow": "Os demais tipos de subagente foram juntados num nó só para o grafo continuar legível. Passe o mouse nos outros nós de subagente para ver os números de cada um.",
+        "nested": "Eventos de compactação da janela de contexto. Um agente compacta quando o contexto se aproxima do limite do modelo; a contagem mostra quantas vezes isso aconteceu nas sessões do escopo.",
+        "outcomeCompleted": "Sessões que terminaram bem, sem nenhum erro registrado antes do fim.",
+        "outcomeError": "Sessões que emitiram pelo menos um evento de erro (de ferramenta, de subagente ou de sessão) antes de terminar.",
+        "outcomeAbandoned": "Sessões que pararam sem sinal de saída limpa e sem erros explícitos, geralmente fechadas no meio.",
+        "outcomeFallback": "O estado final das sessões no escopo, calculado a partir do último evento de cada sessão."
+      }
+    }
+  },
+  "toolFlow": {
+    "title": "Fluxo de execução de ferramentas",
+    "subtitle": "Como as ferramentas se encadeiam - fluxo dirigido estilo Sankey",
+    "noData": "Sem dados de fluxo de ferramentas",
+    "transitionCount_one": "{{count}} transição",
+    "transitionCount_other": "{{count}} transições",
+    "tooltip": {
+      "node": "Nó de ferramenta",
+      "link": "Transição entre ferramentas",
+      "totalCalls": "Total de chamadas",
+      "shareOfAll": "Participação no uso de ferramentas",
+      "transitionsObserved": "Transições observadas",
+      "shareOfSourceFmt": "Participação de {{source}} → próxima",
+      "shareOfTargetFmt": "Participação de anterior → {{target}}",
+      "nodeDescFmt": "A altura da barra mostra com que frequência {{name}} aparece nas sessões do escopo. As faixas que entram pela esquerda mostram o que rodou antes de {{name}}; as que saem pela direita, o que rodou depois.",
+      "linkDescFmt": "Em todas as sessões, conta quantas vezes {{source}} rodou logo antes de {{target}}. Faixas mais grossas = transições mais comuns; os percentuais mostram o peso desse passo no fluxo de saída / entrada de cada ferramenta."
+    }
+  },
+  "pipeline": {
+    "title": "Grafo de cadeia de agentes",
+    "subtitle": "Fluxo dirigido - quais tipos de agente rodam depois de quais, com frequência",
+    "noData": "Ainda sem dados de cadeia",
+    "noDataDesc": "As ligações aparecem quando tipos de agente rodam em sequência em várias sessões.",
+    "legend": "Legenda",
+    "legendDesc": "A roda antes de B (com contagem)",
+    "frequency": "Frequência",
+    "meaning": "Significado",
+    "times": " vezes",
+    "ranAfter": " rodou depois de ",
+    "spawns": " execuções",
+    "spawned": "Execuções",
+    "inSessions": "Em sessões",
+    "ariaLabel": "Grafo de cadeia de agentes",
+    "tooltip": {
+      "agentType": "Tipo de agente",
+      "edge": "Ligação sequencial",
+      "shareOfAllSpawns": "Participação no total de execuções",
+      "sequentialPairs": "Pares sequenciais",
+      "totalSpawnsFmt": "{{id}}: total de execuções",
+      "shareOfSrcFmt": "Participação de {{source}} → próximo",
+      "shareOfTgtFmt": "Participação de anterior → {{target}}",
+      "edgeDescFmt": "{{target}} rodou logo depois de {{source}} {{count}} vez(es) em todas as sessões. Quanto mais grossa a seta, mais frequente essa passagem. Use para achar cadeias habituais de delegação nos seus fluxos.",
+      "nodeDescFmt": "{{id}} rodou {{total}} vez(es) em {{sessions}} sessão(ões); a taxa de sucesso é {{rate}}% ({{health}}). O tamanho do círculo indica o total de execuções; as setas mostram quais tipos costumam rodar antes ou depois dele.",
+      "health": {
+        "perfect": "quase perfeita",
+        "healthy": "saudável",
+        "shaky": "instável",
+        "failing": "falha com frequência"
+      }
+    }
+  },
+  "effectiveness": {
+    "title": "Eficácia dos subagentes",
+    "subtitle": "Métricas de desempenho por tipo de agente",
+    "success": "Sucesso",
+    "sessions": "Sessões",
+    "avgDuration": "Duração média",
+    "weeklyActivity": "Atividade semanal",
+    "noData": "Sem dados de subagentes",
+    "successRateAria": "Taxa de sucesso: {{rate}}%",
+    "weeklyActivityAria": "Minigráfico de atividade semanal",
+    "sessionCount_one": "{{count}} sessão",
+    "sessionCount_other": "{{count}} sessões"
+  },
+  "patterns": {
+    "title": "Padrões de fluxo detectados",
+    "subtitle": "Sequências comuns de orquestração de agentes",
+    "noData": "Nenhum padrão detectado ainda",
+    "noDataDesc": "Os padrões aparecem quando várias sessões seguem a mesma sequência de agentes.",
+    "solo": "solo (sem subagentes)",
+    "label": "Padrões de fluxo",
+    "detail": {
+      "clickHint": "Clique para detalhes",
+      "stepsHeading": "Sequência completa de passos",
+      "statsHeading": "Números",
+      "stepsCount_one": "{{count}} passo",
+      "stepsCount_other": "{{count}} passos",
+      "uniqueAgents": "Tipos de agente distintos",
+      "occurrences": "Sessões que seguem este padrão",
+      "shareOfSessions": "Participação no total de sessões",
+      "narrativeHeading": "O que significa",
+      "suggestionHeading": "Sugestão",
+      "narrative": {
+        "soloFmt": "Sessões que rodaram só com {{first}}, sem delegar a outros tipos de agente.",
+        "twoStepFmt": "Uma passagem em dois passos: {{first}} delega direto para {{last}}, sem outras ramificações.",
+        "shortFmt": "Uma cadeia de {{count}} passos que começa em {{first}} e termina em {{last}}.",
+        "longFmt": "Uma cadeia longa de {{count}} passos: começa em {{first}}, passa por vários agentes e termina em {{last}}.",
+        "loopHintFmt": " {{agent}} aparece mais de uma vez nesta sequência, típico de um ciclo de verificação ou revisão.",
+        "dominant": " Este é o fluxo dominante do projeto: mais da metade das sessões o segue.",
+        "common": " Este é um fluxo comum, cerca de um quarto das sessões.",
+        "regular": " Um fluxo reconhecido, mas não o principal.",
+        "niche": " Um padrão de nicho, que só aparece de vez em quando."
+      },
+      "suggestion": {
+        "solo": "Execução solo: um subagente de revisão de código ou de testes melhoraria a qualidade dessas sessões?",
+        "shortChain": "Cadeia curta. Se continuar se repetindo, transforme em comando de barra, skill ou fluxo nomeado para ficar fácil de reproduzir.",
+        "mediumChain": "Frequente o bastante para formalizar. Um fluxo nomeado ou modelo tornaria este padrão reutilizável.",
+        "longChain": "Cadeia longa: veja se cada passo é necessário, ou se alguns agentes poderiam ser juntados ou pulados.",
+        "loop": "Ciclo detectado. Confirme se o passo repetido é uma verificação intencional e não uma nova tentativa silenciosa de uma chamada que falha."
+      }
+    }
+  },
+  "modelDelegation": {
+    "title": "Fluxo de delegação entre modelos",
+    "subtitle": "Como os modelos passam pela hierarquia de agentes",
+    "mainModels": "MODELOS PRINCIPAIS",
+    "subagentModels": "MODELOS DOS SUBAGENTES",
+    "noData": "Sem dados de delegação entre modelos",
+    "agentsCount_one": "{{count}} agente",
+    "agentsCount_other": "{{count}} agentes",
+    "tokensCount": "{{tokens}} tokens",
+    "sessionsCount_one": "{{count}} sessão",
+    "sessionsCount_other": "{{count}} sessões",
+    "ariaLabel": "Diagrama do fluxo de delegação entre modelos",
+    "tooltip": {
+      "mainModel": "Modelo principal",
+      "subagentModel": "Modelo de subagente",
+      "agentRuns": "Execuções de agente",
+      "shareOfAll": "Participação no total de agentes",
+      "sessionsOnModel": "Sessões neste modelo",
+      "totalTokens": "Total de tokens",
+      "family": {
+        "opus": "Opus: o nível mais capaz; melhor para raciocínio complexo, maior contexto, mais caro por token.",
+        "sonnet": "Sonnet: nível equilibrado; bom padrão para a maioria dos fluxos de código e uso de ferramentas.",
+        "haiku": "Haiku: o nível mais rápido e barato; ideal para subagentes curtos e sensíveis à latência.",
+        "other": "Modelo de outra empresa ou não reconhecido: fora das famílias Opus/Sonnet/Haiku."
+      },
+      "lines": {
+        "main": "As linhas à direita mostram os modelos de subagente para os quais este modelo principal delegou trabalho.",
+        "sub": "As linhas à esquerda mostram os modelos principais que delegaram trabalho a este modelo de subagente."
+      }
+    }
+  },
+  "errorPropagation": {
+    "title": "Mapa de propagação de erros",
+    "subtitle": "Onde os erros se concentram na profundidade da hierarquia de agentes",
+    "noErrors": "Nenhum erro registrado",
+    "allSuccess": "Todas as sessões terminaram com sucesso",
+    "sessionsHadErrors": " sessões tiveram erros",
+    "sessionsErrorSummary": "{{errorSessions}} de {{totalSessions}} sessões tiveram erros",
+    "agentErrors": " erro(s) de agente na hierarquia",
+    "sessionErrorsOnly": "Só erros de sessão",
+    "errorsByDepth": "Erros por profundidade",
+    "errorProneTypes": "Tipos de agente com mais erros",
+    "apiSessionErrors": "Erros de API e de sessão",
+    "depthLabels": {
+      "sessionMain": "Sessão / Principal",
+      "directSubagent": "Subagente direto",
+      "nested": "Aninhado (profundidade 2)",
+      "deep": "Profundo (profundidade 3+)"
+    }
+  },
+  "concurrency": {
+    "title": "Linha do tempo de concorrência de agentes",
+    "subtitle": "Padrões de execução paralela - mostra como os agentes se sobrepõem no tempo",
+    "noData": "Sem dados de concorrência",
+    "noDataDesc": "Os dados de concorrência aparecem quando houver sessões com subagentes registradas.",
+    "sessions": "Sessões",
+    "timing": "Momento",
+    "max": " máx.",
+    "sessionInfo_one": "{{count}} sessão - ativo de {{from}}% a {{to}}% da sessão",
+    "sessionInfo_other": "{{count}} sessões - ativo de {{from}}% a {{to}}% da sessão",
+    "tooltip": {
+      "lane": "Faixa de concorrência",
+      "sessionsWith": "Sessões com este agente",
+      "avgStart": "Início médio na sessão",
+      "avgEnd": "Fim médio na sessão",
+      "barHint": "O comprimento da barra é proporcional ao número de sessões com este tipo de agente. Os percentuais de momento são médias entre essas sessões.",
+      "timing": {
+        "wholeSession": "Ativo em quase toda a sessão: roda do começo ao fim.",
+        "frontLoadedFmt": "No início: costuma ficar ativo do começo da sessão até ~{{end}}% dela.",
+        "backLoadedFmt": "No fim: costuma entrar por volta de {{start}}% da sessão e ficar até o fim.",
+        "tightFmt": "Bem delimitado: roda numa faixa estreita entre {{start}}% e {{end}}% da sessão.",
+        "midSessionFmt": "No meio da sessão: roda mais ou menos de {{start}}% a {{end}}% da sessão."
+      }
+    }
+  },
+  "complexity": {
+    "title": "Dispersão da complexidade das sessões",
+    "subtitle": "Duração vs. número de agentes vs. tokens - tamanho da bolha = uso de tokens",
+    "noData": "Sem dados de complexidade das sessões",
+    "noDataDesc": "As sessões aparecem aqui quando terminarem com atividade de agentes.",
+    "duration": "Duração",
+    "agentCount": "Número de agentes",
+    "ariaLabel": "Gráfico de dispersão da complexidade das sessões",
+    "tooltip": {
+      "duration": "Duração:",
+      "agents": "Agentes:",
+      "subagents": "Subagentes:",
+      "tokens": "Tokens:",
+      "model": "Modelo:"
+    }
+  },
+  "compaction": {
+    "title": "Análise do impacto das compactações",
+    "subtitle": "Como a compressão de contexto se distribui nas sessões",
+    "help": "Quando a janela de contexto de uma sessão enche, o agente ativo resume o histórico mais antigo. Cada compactação é um desses eventos.",
+    "noData": "Nenhuma compactação registrada",
+    "totalCompactions": "Total de compactações",
+    "sessionsAffected": "Sessões afetadas",
+    "ofTotal": "de {{total}}",
+    "avgPerSession": "Média / sessão afetada",
+    "peakSession": "Máximo numa sessão",
+    "tokensRecovered": "Tokens recuperados",
+    "distribution": "Sessões por número de compactações",
+    "xAxis": "Compactações por sessão",
+    "yAxis": "Sessões",
+    "summary": "{{affected}} de {{total}} sessões ({{pct}}%) usaram compactação de contexto.",
+    "tokensFreed": "A compactação liberou ~{{tokens}} tokens de contexto.",
+    "ariaLabel": "Número de sessões por quantidade de compactações",
+    "tipTitle": "Compactada {{count}}x",
+    "tipDetail": "{{sessions}} sessões · {{pct}}% das afetadas"
+  },
+  "drillIn": {
+    "title": "Detalhe da sessão",
+    "subtitle": "Escolha uma sessão no gráfico de dispersão ou use a lista para explorar",
+    "searchPlaceholder": "Buscar sessões...",
+    "noSessionSelected": "Nenhuma sessão escolhida",
+    "noSessionDesc": "Busque e escolha uma sessão acima, ou clique numa bolha do gráfico de dispersão, para ver a árvore de agentes, a linha do tempo das ferramentas e a sequência de eventos.",
+    "failedLoad": "Falha ao carregar a sessão",
+    "loading": "Carregando...",
+    "loadMore": "Carregar mais",
+    "noMatch": "Nenhuma sessão corresponde à busca.",
+    "notFound": "Nenhuma sessão encontrada.",
+    "unknownModel": "modelo desconhecido",
+    "closePanel": "Fechar o painel de detalhe",
+    "close": "Fechar",
+    "tabs": {
+      "agentTree": "Árvore de agentes",
+      "toolTimeline": "Linha do tempo das ferramentas",
+      "eventSequence": "Sequência de eventos"
+    },
+    "noAgentTree": "Sem dados da árvore de agentes.",
+    "noToolEvents": "Nenhum evento de ferramenta registrado.",
+    "noEvents": "Nenhum evento registrado nesta sessão.",
+    "showingOf": "Mostrando 100 de {{total}} eventos",
+    "sessionInfo": " sessão(ões) - ativo de {{from}}% a {{to}}% da sessão",
+    "sortedByCompaction": " sessão(ões) (ordenadas por número de compactações)"
+  }
+}

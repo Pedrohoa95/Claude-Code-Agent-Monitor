@@ -9,6 +9,7 @@
   "workflows": "Workflows",
   "alerts": "Alerts",
   "ccConfig": "Agent Config",
+  "studio": "Estúdio",
   "run": "Run Agent",
   "settings": "Settings",
   "language": "Language",
@@ -59,14 +60,16 @@
     "zh": "Chinese",
     "vi": "Vietnamese",
     "ko": "Korean",
-    "es": "Spanish"
+    "es": "Spanish",
+    "pt": "Portuguese (Brazil)"
   },
   "languageShort": {
     "en": "EN",
     "zh": "中文",
     "vi": "VI",
     "ko": "한국어",
-    "es": "ES"
+    "es": "ES",
+    "pt": "PT"
   },
   "palette": {
     "title": "Command palette",
